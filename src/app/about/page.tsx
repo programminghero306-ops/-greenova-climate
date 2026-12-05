@@ -1,4 +1,5 @@
 ﻿import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -157,6 +158,85 @@ export default function AboutPage() {
                 {item}
               </span>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 pb-16 sm:px-8 lg:px-10">
+        <div className="grid gap-8 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm lg:grid-cols-[1.1fr_0.9fr] lg:p-10">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-700">Global Partnership</p>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950">
+              Rooted in Bangladesh. Open to the world.
+            </h2>
+            <p className="mt-4 leading-7 text-slate-600">
+              Greenova&apos;s project locations are based in Bangladesh, with solution areas spanning
+              clean energy, clean cooking, waste recovery, climate-smart agriculture, afforestation,
+              and biogas. We welcome collaboration with partners, investors, and experts across regions.
+            </p>
+            <p className="mt-5 text-lg font-medium text-emerald-800">
+              Partner with Greenova from anywhere in the world.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              {["Bangladesh (Project Hub)", "Asia", "Middle East", "Europe", "North America", "Australia"].map((label) => (
+                <span
+                  key={label}
+                  className={`rounded-full px-3 py-1.5 text-xs font-semibold ring-1 ${
+                    label === "Bangladesh (Project Hub)"
+                      ? "bg-emerald-100 text-emerald-800 ring-emerald-200"
+                      : "bg-slate-50 text-slate-600 ring-slate-200"
+                  }`}
+                >
+                  {label}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-slate-950 p-5">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-sm font-medium text-white">Bangladesh project locations</p>
+              <span className="rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-200 ring-1 ring-emerald-400/30">
+                Global view
+              </span>
+            </div>
+
+            <div className="mt-4 overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+              <div className="relative">
+                <Image
+                  src="/images/world-map.png"
+                  alt="World map showing Bangladesh highlighted as Greenova's project hub with global partner connections"
+                  width={1280}
+                  height={640}
+                  loading="lazy"
+                  sizes="(max-width: 1024px) 100vw, 560px"
+                  className="h-auto w-full opacity-80"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-emerald-950/20" />
+
+                {/* Bangladesh marker (approximate position on equirectangular world map) */}
+                <div className="absolute left-[69.5%] top-[46.5%] -translate-x-1/2 -translate-y-1/2">
+                  <span className="absolute -inset-3 rounded-full bg-emerald-400/20" />
+                  <span className="absolute -inset-1.5 rounded-full bg-emerald-400/30" />
+                  <span className="relative block h-3 w-3 rounded-full bg-emerald-400 ring-2 ring-white" />
+                </div>
+                <div className="absolute left-[70.8%] top-[42%] rounded-md bg-slate-950/85 px-2 py-1 text-[10px] font-semibold text-emerald-200 ring-1 ring-emerald-400/30 sm:text-xs">
+                  Bangladesh
+                  <span className="ml-1 font-normal text-slate-300">Project Hub</span>
+                </div>
+
+                {/* Partner markers */}
+                <div className="absolute left-[22%] top-[38%] h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-300 ring-2 ring-slate-900" title="North America" />
+                <div className="absolute left-[48%] top-[32%] h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-300 ring-2 ring-slate-900" title="Europe" />
+                <div className="absolute left-[61%] top-[44%] h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-300 ring-2 ring-slate-900" title="Middle East" />
+                <div className="absolute left-[76%] top-[60%] h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-300 ring-2 ring-slate-900" title="Southeast Asia" />
+                <div className="absolute left-[82%] top-[72%] h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-300 ring-2 ring-slate-900" title="Australia" />
+              </div>
+            </div>
+
+            <p className="mt-4 text-sm leading-6 text-slate-400">
+              Free world map image (Wikimedia Commons, public domain) with Greenova project hub overlay. No paid map service.
+            </p>
           </div>
         </div>
       </section>

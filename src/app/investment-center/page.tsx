@@ -1,5 +1,6 @@
 ﻿import type { Metadata } from "next";
 import Link from "next/link";
+import InvestorInquiryForm from "./investor-inquiry-form";
 
 export const metadata: Metadata = {
   title: "Investment Center",
@@ -7,23 +8,31 @@ export const metadata: Metadata = {
     "Review Greenova's proposed portfolio model, capital allocation, and seed financing plan for climate solutions in Bangladesh.",
 };
 
+const usdToBdtRate = "1 USD = 124.54 BDT";
+
 const portfolioRows = [
   {
     item: "Base Portfolio",
     amountUsd: "$150,000,000",
     amountBdt: "৳18,681,000,000",
+    amountDisplay: "$150,000,000 (৳18,681,000,000)",
+    short: "$150M base",
     note: "Core 10-year portfolio allocation across Greenova flagship solution areas.",
   },
   {
     item: "Risk Reserve",
     amountUsd: "$660,000",
     amountBdt: "৳82,196,400",
+    amountDisplay: "$660,000 (৳82,196,400)",
+    short: "$660,000 reserve",
     note: "Contingency reserve to support delivery resilience and risk management.",
   },
   {
     item: "Total Portfolio Value",
     amountUsd: "$150,660,000",
     amountBdt: "৳18,763,196,400",
+    amountDisplay: "$150,660,000 (৳18,763,196,400)",
+    short: "$150,660,000 total",
     note: "Combined base portfolio and reserve (total planned portfolio size).",
     highlight: true,
   },
@@ -31,6 +40,8 @@ const portfolioRows = [
     item: "Seed Financing (Pilot Phase)",
     amountUsd: "$1,000,000",
     amountBdt: "৳124,540,000",
+    amountDisplay: "$1,000,000 (৳124,540,000)",
+    short: "$1,000,000 seed",
     note: "Initial seed allocation to launch pilots, validation, and early deployment.",
     seed: true,
   },
@@ -43,13 +54,6 @@ const allocationAreas = [
   { area: "Climate-Smart Agriculture", focus: "Water-saving, low-emission farming practices." },
   { area: "Afforestation & Biodiversity", focus: "Native restoration and ecosystem stewardship." },
   { area: "Biogas & Industrial Efficiency", focus: "Waste-to-energy and efficiency improvements." },
-] as const;
-
-const highlights = [
-  { label: "Base portfolio", value: "$150M" },
-  { label: "Risk reserve", value: "$660,000" },
-  { label: "Total portfolio", value: "$150.66M" },
-  { label: "Seed financing", value: "$1M" },
 ] as const;
 
 export default function InvestmentCenterPage() {
@@ -67,10 +71,11 @@ export default function InvestmentCenterPage() {
             action to long-term, measurable impact across Bangladesh.
           </p>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {highlights.map((item) => (
-              <div key={item.label} className="rounded-2xl border border-emerald-900/50 bg-white/5 p-5">
-                <p className="text-sm text-emerald-200">{item.label}</p>
-                <p className="mt-2 text-2xl font-semibold text-white">{item.value}</p>
+            {portfolioRows.map((item) => (
+              <div key={item.item} className="rounded-2xl border border-emerald-900/50 bg-white/5 p-5">
+                <p className="text-sm text-emerald-200">{item.item}</p>
+                <p className="mt-2 text-xl font-semibold text-white">{item.amountUsd}</p>
+                <p className="mt-1 text-sm text-slate-300">({item.amountBdt})</p>
               </div>
             ))}
           </div>
@@ -82,8 +87,9 @@ export default function InvestmentCenterPage() {
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-700">Portfolio Overview</p>
           <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950">Proposed capital structure</h2>
           <p className="mt-4 leading-7 text-slate-600">
-            The table below summarizes the proposed Greenova portfolio model. USD figures are primary;
-            BDT equivalents are shown for local context using a reference rate of <span className="font-medium text-slate-800">1 USD = 124.54 BDT</span>.
+            The table below summarizes the proposed Greenova portfolio model. All money is shown as{" "}
+            <span className="font-medium text-slate-800">USD first, BDT second</span> using the reference rate{" "}
+            <span className="font-medium text-slate-800">{usdToBdtRate}</span>.
           </p>
         </div>
 
@@ -93,8 +99,7 @@ export default function InvestmentCenterPage() {
             <thead className="bg-slate-950 text-sm uppercase tracking-wide text-slate-200">
               <tr>
                 <th scope="col" className="px-6 py-4 font-semibold">Portfolio Component</th>
-                <th scope="col" className="px-6 py-4 font-semibold">Amount (USD)</th>
-                <th scope="col" className="px-6 py-4 font-semibold">Amount (BDT)</th>
+                <th scope="col" className="px-6 py-4 font-semibold">Amount (USD first, BDT second)</th>
                 <th scope="col" className="px-6 py-4 font-semibold">Notes</th>
               </tr>
             </thead>
@@ -117,13 +122,21 @@ export default function InvestmentCenterPage() {
                       </span>
                     )}
                   </th>
-                  <td className="px-6 py-5 text-sm font-semibold text-slate-900">{row.amountUsd}</td>
-                  <td className="px-6 py-5 text-sm text-slate-700">{row.amountBdt}</td>
+                  <td className="px-6 py-5 text-sm font-semibold text-slate-900">
+                    <span className="block">{row.amountUsd}</span>
+                    <span className="mt-1 block font-normal text-slate-600">({row.amountBdt})</span>
+                  </td>
                   <td className="px-6 py-5 text-sm leading-6 text-slate-600">{row.note}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+        </div>
+        <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-700">
+          <p className="font-medium text-slate-900">Key portfolio figures (USD first, BDT in brackets)</p>
+          <p className="mt-2 leading-7">
+            $150M base ({portfolioRows[0].amountBdt}), $660,000 reserve ({portfolioRows[1].amountBdt}), $150,660,000 total ({portfolioRows[2].amountBdt}), $1,000,000 seed ({portfolioRows[3].amountBdt}).
+          </p>
         </div>
         <p className="mt-4 text-sm leading-6 text-slate-500">
           Figures reflect the proposed planning model and are subject to refinement during formal structuring, due diligence, and implementation planning.
@@ -151,9 +164,9 @@ export default function InvestmentCenterPage() {
         <div className="space-y-8">
           <div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-8 shadow-sm">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-700">Seed Phase</p>
-            <h2 className="mt-4 text-2xl font-semibold text-slate-950">$1,000,000 to launch and validate.</h2>
+            <h2 className="mt-4 text-2xl font-semibold text-slate-950">$1,000,000 (৳124,540,000) to launch and validate.</h2>
             <p className="mt-4 leading-7 text-slate-700">
-              The <span className="font-semibold">$1,000,000 seed financing</span> (৳124,540,000) is planned to support pilot deployment,
+              The <span className="font-semibold">$1,000,000 (৳124,540,000) seed financing</span> is planned to support pilot deployment,
               local partnerships, baseline assessments, and the initial digital MRV setup needed to
               validate the model before scaling.
             </p>
@@ -171,11 +184,11 @@ export default function InvestmentCenterPage() {
               Greenova welcomes conversations with mission-aligned investors, development partners, and
               implementation collaborators interested in climate-positive growth.
             </p>
-            <div className="mt-6 rounded-2xl bg-slate-50 p-5 text-sm leading-6 text-slate-600 ring-1 ring-slate-200">
-              <p className="font-medium text-slate-900">Contact (placeholder)</p>
-              <p className="mt-2">Email: <span className="font-medium text-emerald-700">invest@greenova.example</span></p>
-              <p className="mt-1">Location: Bangladesh (proposed operations)</p>
-              <p className="mt-3 text-xs text-slate-500">Replace with official contact details once incorporation and communications channels are finalized.</p>
+            <p className="mt-3 text-sm leading-6 text-emerald-800">
+              Based in Bangladesh, open to global partners. Remote inquiries welcome across time zones.
+            </p>
+            <div className="mt-6">
+              <InvestorInquiryForm />
             </div>
           </div>
         </div>
