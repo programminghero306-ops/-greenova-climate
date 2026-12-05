@@ -11,7 +11,7 @@ export default function SolarEnergyPage() {
         </p>
         <div className="mt-8">
           <Image
-            src="/images/solar.png"
+            src="/images/solar.webp"
             alt="Solar energy installation representing Greenova's solar solutions in Bangladesh"
             width={1122}
             height={1402}
@@ -24,3 +24,4 @@ export default function SolarEnergyPage() {
     </main>
   );
 }
+

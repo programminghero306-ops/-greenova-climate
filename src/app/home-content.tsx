@@ -12,7 +12,7 @@ const flagshipSolutions = [
     description:
       "Utility-scale and off-grid solar systems that expand reliable, low-carbon power for communities and businesses.",
     accent: "bg-amber-100 text-amber-800 ring-amber-200",
-    image: "/images/solar.png",
+    image: "/images/solar.webp",
     imageAlt: "Solar energy project illustration for Greenova clean power solutions",
   },
   {
@@ -22,7 +22,7 @@ const flagshipSolutions = [
     description:
       "Efficient clean cookstoves that reduce household smoke, lower fuel use, and improve family health outcomes.",
     accent: "bg-orange-100 text-orange-800 ring-orange-200",
-    image: "/images/bondhu-chula.png",
+    image: "/images/bondhu-chula.webp",
     imageAlt: "Bondhu Chula clean cooking solution illustration",
   },
   {
@@ -32,7 +32,7 @@ const flagshipSolutions = [
     description:
       "Municipal and organic waste recovery models that cut pollution and turn waste into usable value.",
     accent: "bg-lime-100 text-lime-800 ring-lime-200",
-    image: "/images/waste-management.png",
+    image: "/images/waste-management.webp",
     imageAlt: "Waste management and circular economy solution illustration",
   },
   {
@@ -42,7 +42,7 @@ const flagshipSolutions = [
     description:
       "AWD irrigation and farmer support practices that save water, reduce methane, and protect livelihoods.",
     accent: "bg-emerald-100 text-emerald-800 ring-emerald-200",
-    image: "/images/climate.png",
+    image: "/images/climate.webp",
     imageAlt: "Climate-smart agriculture solution illustration",
   },
   {
@@ -52,7 +52,7 @@ const flagshipSolutions = [
     description:
       "Native tree restoration with digital tracking to rebuild ecosystems and strengthen climate resilience.",
     accent: "bg-teal-100 text-teal-800 ring-teal-200",
-    image: "/images/biodiversity.png",
+    image: "/images/biodiversity.webp",
     imageAlt: "Afforestation and biodiversity restoration illustration",
   },
   {
@@ -62,7 +62,7 @@ const flagshipSolutions = [
     description:
       "Biogas systems and industrial efficiency measures that lower emissions and unlock productive energy.",
     accent: "bg-cyan-100 text-cyan-800 ring-cyan-200",
-    image: "/images/biogas.png",
+    image: "/images/biogas.webp",
     imageAlt: "Biogas and industrial efficiency solution illustration",
   },
 ] as const;
@@ -131,7 +131,7 @@ export default function HomeContent() {
             </h1>
             <div className="mt-8 max-w-3xl">
               <Image
-                src="/images/greenova-homepage.png"
+                src="/images/greenova-homepage.webp"
                 alt="Greenova climate solutions landscape representing a greener and more resilient Bangladesh"
                 width={1672}
                 height={941}
@@ -148,7 +148,7 @@ export default function HomeContent() {
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <Link
-                href="/solutions/solar-energy"
+                href="/solutions"
                 className="inline-flex items-center justify-center rounded-full bg-emerald-400 px-7 py-3.5 text-base font-semibold text-slate-950 transition hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
               >
                 Explore Solutions
@@ -400,7 +400,7 @@ export default function HomeContent() {
           </div>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row lg:mt-0 lg:flex-col">
             <Link
-              href="/solutions/solar-energy"
+              href="/solutions"
               className="inline-flex items-center justify-center rounded-full bg-emerald-700 px-7 py-3.5 text-base font-semibold text-white transition hover:bg-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
             >
               Explore Solutions
@@ -422,3 +422,4 @@ export default function HomeContent() {
     </main>
   );
 }
+

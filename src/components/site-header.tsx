@@ -7,6 +7,7 @@ import { useLanguage } from "@/components/language-provider";
 
 const menuItems = [
   { href: "/", label: { en: "Home", bn: "হোম" } },
+  { href: "/solutions", label: { en: "Solutions", bn: "সমাধান" } },
   { href: "/about", label: { en: "About", bn: "আমাদের সম্পর্কে" } },
   { href: "/technology", label: { en: "Technology", bn: "প্রযুক্তি" } },
   { href: "/control-room", label: { en: "Control Room", bn: "কন্ট্রোল রুম" } },

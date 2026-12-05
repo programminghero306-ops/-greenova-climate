@@ -11,7 +11,7 @@ export default function WasteManagementPage() {
         </p>
         <div className="mt-8">
           <Image
-            src="/images/waste-management.png"
+            src="/images/waste-management.webp"
             alt="Waste management and recycling initiative supporting a circular economy in Bangladesh"
             width={1122}
             height={1402}
@@ -24,3 +24,4 @@ export default function WasteManagementPage() {
     </main>
   );
 }
+

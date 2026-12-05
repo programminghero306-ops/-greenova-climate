@@ -11,7 +11,7 @@ export default function AfforestationBiodiversityPage() {
         </p>
         <div className="mt-8">
           <Image
-            src="/images/biodiversity.png"
+            src="/images/biodiversity.webp"
             alt="Afforestation and biodiversity restoration supporting native ecosystems in Bangladesh"
             width={1122}
             height={1402}
@@ -24,3 +24,4 @@ export default function AfforestationBiodiversityPage() {
     </main>
   );
 }
+

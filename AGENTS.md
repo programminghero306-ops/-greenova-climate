@@ -26,6 +26,7 @@
   - `/technology` — `src/app/technology/page.tsx`
   - `/control-room` — `src/app/control-room/page.tsx` (demo data only; no real IoT feeds; no paid chart library)
   - `/investment-center` — `src/app/investment-center/page.tsx`
+  - `/solutions` — `src/app/solutions/page.tsx` (listing page; links to 6 solution detail pages)
   - `/solutions/solar-energy` — `src/app/solutions/solar-energy/page.tsx`
   - `/solutions/bondhu-chula` — `src/app/solutions/bondhu-chula/page.tsx`
   - `/solutions/waste-management` — `src/app/solutions/waste-management/page.tsx`

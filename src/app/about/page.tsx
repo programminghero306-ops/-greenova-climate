@@ -204,7 +204,7 @@ export default function AboutPage() {
             <div className="mt-4 overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
               <div className="relative">
                 <Image
-                  src="/images/world-map.png"
+                  src="/images/world-map.webp"
                   alt="World map showing Bangladesh highlighted as Greenova's project hub with global partner connections"
                   width={1280}
                   height={640}
@@ -259,3 +259,4 @@ export default function AboutPage() {
     </main>
   );
 }
+

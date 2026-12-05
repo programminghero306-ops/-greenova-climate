@@ -11,7 +11,7 @@ export default function BiogasIndustrialEfficiencyPage() {
         </p>
         <div className="mt-8">
           <Image
-            src="/images/biogas.png"
+            src="/images/biogas.webp"
             alt="Biogas and industrial efficiency system converting waste to clean energy"
             width={1122}
             height={1402}
@@ -24,3 +24,4 @@ export default function BiogasIndustrialEfficiencyPage() {
     </main>
   );
 }
+

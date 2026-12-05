@@ -11,7 +11,7 @@ export default function BondhuChulaPage() {
         </p>
         <div className="mt-8">
           <Image
-            src="/images/bondhu-chula.png"
+            src="/images/bondhu-chula.webp"
             alt="Bondhu Chula clean cookstove supporting healthier households in Bangladesh"
             width={1122}
             height={1402}
@@ -24,3 +24,4 @@ export default function BondhuChulaPage() {
     </main>
   );
 }
+

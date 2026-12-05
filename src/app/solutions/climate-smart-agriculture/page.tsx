@@ -11,7 +11,7 @@ export default function ClimateSmartAgriculturePage() {
         </p>
         <div className="mt-8">
           <Image
-            src="/images/climate.png"
+            src="/images/climate.webp"
             alt="Climate-smart agriculture practices supporting resilient farming in Bangladesh"
             width={1122}
             height={1402}
@@ -24,3 +24,4 @@ export default function ClimateSmartAgriculturePage() {
     </main>
   );
 }
+
